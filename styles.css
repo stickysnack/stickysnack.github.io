@@ -16,3 +16,6 @@ html[data-theme=dark]{--global-theme-color:#77d3d1;--global-bg-color:#171c22;--g
 .repos{display:flex;gap:24px;flex-wrap:wrap;font-weight:600;margin-bottom:3rem}
 @media(max-width:767px){.kind{margin-top:12px}.project-media-column:after{bottom:12px}}
 .feature-banner{display:grid;grid-template-columns:minmax(0,2fr) 1fr;gap:18px;align-items:center;margin:1.7rem 0 2.1rem;padding:12px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(135deg,rgba(44,105,129,.13),transparent 70%)}.feature-banner img{display:block;width:100%;border-radius:8px;aspect-ratio:16/7;object-fit:cover}.feature-banner div{display:grid;gap:5px}.feature-banner strong{font-size:1.3rem;color:var(--global-theme-color)}.feature-banner span{color:var(--label);font:500 11px ui-monospace,monospace;line-height:1.55}@media(max-width:767px){.feature-banner{grid-template-columns:1fr}.feature-banner img{aspect-ratio:16/8}}
+#language { background: transparent; border: 0; margin-left: auto; font: inherit; white-space: nowrap; cursor: pointer; }
+html:lang(zh) .home-main p { line-height: 1.85; text-align: left; }
+html:lang(zh) .kind { letter-spacing: .04em; }

@@ -38,3 +38,78 @@ function highlightLastSection() {
   });
 }
 window.addEventListener('scroll', highlightLastSection, {passive:true});
+
+// Keep the original English markup so switching languages never reloads the videos.
+const languageButton = document.querySelector('#language');
+const translations = [];
+function translate(selector, chinese, attribute) {
+  const element = document.querySelector(selector);
+  const english = attribute ? element.getAttribute(attribute) : element.innerHTML;
+  translations.push(isChinese => {
+    const value = isChinese ? chinese : english;
+    if (attribute) element.setAttribute(attribute, value);
+    else element.innerHTML = value;
+  });
+}
+translate('title', 'Rick · 机器人与嵌入式系统');
+translate('[href="#about"].nav-link', '关于我');
+translate('[href="#projects"].nav-link', '项目');
+translate('[href="#hardware"].nav-link', '硬件');
+translate('#about', '关于我');
+translate('#projects', '项目');
+translate('#hardware', '硬件');
+translate('.home-sidebar-line', '机器人与嵌入式系统');
+translate('.clearfix p:first-child', '我做机器人，也开发测试机器人的工具。我的工作涉及<strong>人形机器人运动控制</strong>、强化学习和<a href="#hardware">嵌入式系统</a>。');
+translate('.clearfix p:last-child', '我对机器人如何转移重心很感兴趣。比如滑冰转弯时，抬脚时机只差一点，整个身体的运动轨迹就可能改变。我用<a href="#projects">并排回放</a>来观察这些差异。');
+translate('.feature-banner span', '全身动作跟踪 · 22 自由度 · MuJoCo Warp');
+translate('.feature-banner img', 'SuperMimic K1 动作演示', 'alt');
+translate('[for="projects-filter-selected"]', '精选');
+translate('[for="projects-filter-all"]', '全部');
+translate('#hardware + p', '除了机器人仿真，我也做可穿戴设备。下面两个项目分别探索如何把感知和计算能力融入随身设备。');
+translate('#motion-studies a', '<i class="fa-brands fa-github"></i> 训练与评估 ↗');
+translate('#k1-telemetry a', '<i class="fa-brands fa-github"></i> 部署代码 ↗');
+translate('#light-toggle', '切换主题', 'title');
+translate('.navbar-toggler', '展开或收起导航', 'aria-label');
+translate('.navbar-toggler .sr-only', '展开或收起导航');
+translate('.home-sidebar', '个人资料', 'aria-label');
+translate('.home-sidebar-avatar', 'Rick 的头像', 'alt');
+translate('.content-filter-controls', '筛选项目', 'aria-label');
+translate('#back-to-top', '返回顶部', 'aria-label');
+translate('.video-viewer', '视频播放器', 'aria-label');
+translate('.video-viewer-close', '关闭视频', 'aria-label');
+function project(selector, kind, title, description) {
+  translate(`${selector} .kind`, kind);
+  translate(`${selector} .project-title > *`, title);
+  translate(`${selector} .project-content p`, description);
+  if (document.querySelector(`${selector} video`)) {
+    translate(`${selector} video`, `放大播放：${title}`, 'aria-label');
+    translate(`${selector} video`, '点击放大，可拖动播放进度', 'title');
+  }
+}
+project('#k1-ice-skating', 'Booster K1 · 滑冰', 'K1 冰上滑行', '我通过控制冰刀压刃和重心转移，让 K1 在冰面上滑行。回放并排展示八字蹬冰和三次蹬冰后滑行的区别，可以同时观察身体姿态和冰刀角度。');
+project('#k1-bicycle', 'Booster K1 · 骑行', 'K1 骑单车', 'K1 骑着单车高速通过连续 S 弯。控制器在跟踪路线的同时，协调身体姿态、脚踏曲柄和车把转向。');
+project('#motion-studies', 'Booster K1 · MuJoCo Warp', 'SuperMimic-K1', '我将 SuperMimic 适配到有 22 个驱动关节的 K1 上，用于全身动作跟踪。在仿真测试中，400k 策略完整跟踪了 2,600 段动作中的 <strong>2,595 段（99.81%）</strong>。视频中的三段舞蹈由同一套策略完成。');
+project('#k1-telemetry', 'Booster K1 · ROS 2', 'SuperMimic K1 部署', '部署程序以 50 Hz 运行策略，支持 MuJoCo 回放和 K1 真机只读检查。视频将参考舞蹈与早期真机实验的重建姿态并排展示，重建数据来自关节角和惯性测量单元（IMU）记录。');
+project('#k1-skiing', 'K1 · 滑雪', 'K1 双板滑雪', '我在 MuJoCo 中搭建了可调坡道，研究双板滑雪时的平衡控制。实验分别改变雪面接触参数、传感器噪声和执行器延迟，观察它们对稳定性的影响。');
+project('#tracking', '动作跟踪', '跟随参考动作', '将参考动作和仿真机器人的动作同步回放，借助地面网格，可以看清迈步时双脚的位置偏差。');
+project('#balance', 'A38 · 平衡', '站立平衡', '机器人站立时有多稳？回放同步显示全身动作和骨盆倾角，便于观察机器人为保持平衡做出的细微调整。');
+project('#drift', '动作跟踪', '轨迹从哪里开始偏离？', '第二组跟踪实验展示了两条轨迹开始分离的时刻。暂停回放，可以对比落脚位置和躯干倾角。');
+function setLanguage(zh) {
+  document.documentElement.lang = zh ? 'zh-CN' : 'en';
+  languageButton.lang = zh ? 'en' : 'zh-CN';
+  languageButton.textContent = zh ? 'English' : '中文';
+  translations.forEach(apply => apply(zh));
+  updateScroll();
+}
+setLanguage(localStorage.getItem('language') === 'zh-CN');
+languageButton.onclick = () => {
+  setMenu(false);
+  const sections = [...document.querySelectorAll('.home-main > h2, .project-item')];
+  const anchor = sections.find(el => el.getBoundingClientRect().bottom > nav.offsetHeight);
+  const offset = anchor?.getBoundingClientRect().top;
+  const end = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+  setLanguage(document.documentElement.lang === 'en');
+  localStorage.setItem('language', document.documentElement.lang);
+  if (end || anchor) window.scrollTo({top: end ? document.documentElement.scrollHeight : scrollY + anchor.getBoundingClientRect().top - offset, behavior: 'instant'});
+  highlightLastSection();
+};
