@@ -31,3 +31,11 @@ html:lang(zh) .kind { letter-spacing: .04em; }
 #emg-armband h3{font-size:1.35rem;margin:0 0 .5rem}
 #emg-armband p{margin-bottom:.5rem}
 @media(max-width:767px){#emg-armband{grid-template-columns:1fr;gap:0}}
+.hardware-overview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:1.8rem 0 2.1rem}
+.overview-card{display:grid;grid-template-columns:42% 1fr;grid-template-rows:auto auto auto;column-gap:14px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(135deg,rgba(44,105,129,.11),transparent 70%);transition:transform .2s ease,border-color .2s ease}
+.overview-card:hover{transform:translateY(-3px);border-color:var(--global-theme-color)}
+.overview-card img{grid-row:1 / -1;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:8px}
+.overview-card .kind{margin:0;font-size:10px}
+.overview-card strong{font-size:1.04rem;color:var(--global-text-color)}
+.overview-card small{color:var(--label);font:500 11px ui-monospace,monospace}
+@media(max-width:767px){.hardware-overview{grid-template-columns:1fr}.overview-card{grid-template-columns:34% 1fr}}
