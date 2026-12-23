@@ -19,3 +19,10 @@ html[data-theme=dark]{--global-theme-color:#77d3d1;--global-bg-color:#171c22;--g
 #language { background: transparent; border: 0; margin-left: auto; font: inherit; white-space: nowrap; cursor: pointer; }
 html:lang(zh) .home-main p { line-height: 1.85; text-align: left; }
 html:lang(zh) .kind { letter-spacing: .04em; }
+
+#quest-teleop{display:grid;grid-template-columns:36% 1fr;align-items:center;gap:1.25rem;padding:1rem 0 1.4rem;margin-bottom:1.4rem;border-bottom:1px solid var(--line)}
+#quest-teleop img{width:100%;height:auto;border-radius:9px}
+#quest-teleop h3{font-size:1.35rem;margin:0 0 .5rem}
+#quest-teleop p{margin-bottom:.5rem}
+#quest-teleop a{font-weight:600}
+@media(max-width:767px){#quest-teleop{grid-template-columns:1fr;gap:0}}

@@ -65,7 +65,11 @@ translate('.feature-banner span', '全身动作跟踪 · 22 自由度 · MuJoCo 
 translate('.feature-banner img', 'SuperMimic K1 动作演示', 'alt');
 translate('[for="projects-filter-selected"]', '精选');
 translate('[for="projects-filter-all"]', '全部');
-translate('#hardware + p', '除了机器人仿真，我也做可穿戴设备。下面两个项目分别探索如何把感知和计算能力融入随身设备。');
+translate('#quest-teleop h3', 'LeRobot 双臂遥操作');
+translate('#quest-teleop p', '我用 Unity 开发了 Quest 3 遥操作应用，让两台 LeRobot 机械臂跟随我的手腕移动。Jetson 上的 ROS 节点根据四根手指的指尖位置，计算 AmazingHand 灵巧手的八个电机角度。');
+translate('#quest-teleop a', '源码与配置说明 ↗');
+translate('#quest-teleop img', '双臂实验平台、AmazingHand 灵巧手和 RViz 模型', 'alt');
+translate('#wearables', '除了机器人仿真，我也做可穿戴设备。下面两个项目分别探索如何把感知和计算能力融入随身设备。');
 translate('#motion-studies a', '<i class="fa-brands fa-github"></i> 训练与评估 ↗');
 translate('#k1-telemetry a', '<i class="fa-brands fa-github"></i> 部署代码 ↗');
 translate('#light-toggle', '切换主题', 'title');
