@@ -26,3 +26,8 @@ html:lang(zh) .kind { letter-spacing: .04em; }
 #quest-teleop p{margin-bottom:.5rem}
 #quest-teleop a{font-weight:600}
 @media(max-width:767px){#quest-teleop{grid-template-columns:1fr;gap:0}}
+#emg-armband{display:grid;grid-template-columns:36% 1fr;align-items:center;gap:1.25rem;padding:1rem 0 1.4rem;margin-bottom:1.4rem;border-bottom:1px solid var(--line)}
+#emg-armband img{width:100%;height:auto;border-radius:9px}
+#emg-armband h3{font-size:1.35rem;margin:0 0 .5rem}
+#emg-armband p{margin-bottom:.5rem}
+@media(max-width:767px){#emg-armband{grid-template-columns:1fr;gap:0}}
