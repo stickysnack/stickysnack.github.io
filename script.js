@@ -51,14 +51,14 @@ function translate(selector, chinese, attribute) {
     else element.innerHTML = value;
   });
 }
-translate('title', 'Rick · 机器人与嵌入式系统');
+translate('title', 'Wuji Zhang · 机器人与嵌入式系统');
 translate('[href="#about"].nav-link', '关于我');
 translate('[href="#projects"].nav-link', '项目');
 translate('[href="#hardware"].nav-link', '硬件');
 translate('#about', '关于我');
 translate('#projects', '项目');
 translate('#hardware', '硬件');
-translate('.home-sidebar-line', '机器人、嵌入式系统与硬件');
+translate('.home-sidebar-line', '吉林大学<br><span>本科生 · EE/CS</span>');
 translate('.clearfix p:first-child', '我让机器动起来。我的工作位于<strong>机器人、具身智能和嵌入式硬件</strong>的交汇处，从实验台上的电路，到仿真中的全身控制器。');
 translate('.clearfix p:nth-child(2)', '我关注那些让动作变得真实的细节：接触、平衡、时序，以及控制回路中不易被看见的决策。我通过人形机器人运动、学习策略和实体实验来研究它们。');
 translate('.clearfix p:nth-child(3)', '我也在构建连接人、传感器和机器人的接口——从自研肌电穿戴，到 Quest 遥操作和灵巧手。目标很简单：让复杂的机器变得可感知、可操控。');
@@ -86,7 +86,7 @@ translate('#light-toggle', '切换主题', 'title');
 translate('.navbar-toggler', '展开或收起导航', 'aria-label');
 translate('.navbar-toggler .sr-only', '展开或收起导航');
 translate('.home-sidebar', '个人资料', 'aria-label');
-translate('.home-sidebar-avatar', 'Rick 的头像', 'alt');
+translate('.home-sidebar-avatar', 'Wuji Zhang 的头像', 'alt');
 translate('.content-filter-controls', '筛选项目', 'aria-label');
 translate('#back-to-top', '返回顶部', 'aria-label');
 translate('.video-viewer', '视频播放器', 'aria-label');

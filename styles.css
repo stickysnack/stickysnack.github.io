@@ -48,3 +48,5 @@ html:lang(zh) .kind { letter-spacing: .04em; }
 .overview-card strong{font-size:1.25rem;line-height:1.2}
 .overview-card small{margin-top:9px;margin-bottom:18px}
 @media(max-width:767px){.hardware-overview{gap:14px;margin-top:1.5rem}.overview-card img{aspect-ratio:16/8}.overview-card .kind{margin-top:14px}.overview-card strong{font-size:1.15rem}.overview-card small{margin-bottom:15px}}
+
+.home-sidebar-line span{display:block;color:var(--label);font:500 .85rem/1.6 ui-monospace,monospace;letter-spacing:.025em}
