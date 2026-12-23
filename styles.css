@@ -39,3 +39,12 @@ html:lang(zh) .kind { letter-spacing: .04em; }
 .overview-card strong{font-size:1.04rem;color:var(--global-text-color)}
 .overview-card small{color:var(--label);font:500 11px ui-monospace,monospace}
 @media(max-width:767px){.hardware-overview{grid-template-columns:1fr}.overview-card{grid-template-columns:34% 1fr}}
+/* Hardware overview uses the project imagery as the visual anchor. */
+.hardware-overview{gap:18px;margin:2rem 0 2.5rem}
+.overview-card{display:block;padding:0;overflow:hidden;background:linear-gradient(145deg,rgba(44,105,129,.13),transparent 72%);box-shadow:0 8px 24px rgba(20,45,60,.06)}
+.overview-card img{display:block;width:100%;height:auto;aspect-ratio:16/8;object-fit:cover;border-radius:0}
+.overview-card .kind,.overview-card strong,.overview-card small{display:block;margin-left:18px;margin-right:18px}
+.overview-card .kind{margin-top:17px;margin-bottom:5px}
+.overview-card strong{font-size:1.25rem;line-height:1.2}
+.overview-card small{margin-top:9px;margin-bottom:18px}
+@media(max-width:767px){.hardware-overview{gap:14px;margin-top:1.5rem}.overview-card img{aspect-ratio:16/8}.overview-card .kind{margin-top:14px}.overview-card strong{font-size:1.15rem}.overview-card small{margin-bottom:15px}}
