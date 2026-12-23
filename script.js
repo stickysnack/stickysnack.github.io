@@ -59,7 +59,7 @@ translate('#about', '关于我');
 translate('#projects', '项目');
 translate('#hardware', '硬件');
 translate('.home-sidebar-line', '机器人、嵌入式系统与硬件');
-translate('.clearfix p:first-child', '我是吉林大学电子信息工程专业学生，同时辅修计算机科学，预计 2027 年毕业。我喜欢研究如何把想法变成真实的系统：能采集信号的电路、能够保持平衡的机构，以及让它们协同工作的程序。');
+translate('.clearfix p:first-child', '我是吉林大学电子信息科学与技术专业学生，同时辅修计算机科学，预计 2027 年毕业。我喜欢研究如何把想法变成真实的系统：能采集信号的电路、能够保持平衡的机构，以及让它们协同工作的程序。');
 translate('.clearfix p:nth-child(2)', '我的工作在<strong>人形机器人运动、学习控制和嵌入式硬件</strong>之间展开。我用 Booster K1 研究接触、时序和重心转移如何塑造动作，也持续构建机器人周边的仿真、回放、感知和实时控制工具。');
 translate('.clearfix p:nth-child(3)', '这些兴趣延伸出了 Quest 3 遥操作 LeRobot 机械臂和 AmazingHand 的系统，也延伸出了带有自研电极和手势解算的表面肌电接口。我最享受的时刻，是让实验台上的原型真正变成一台能够做新事情的机器。');
 translate('.feature-banner span', '全身动作跟踪 · 22 自由度 · MuJoCo Warp');
